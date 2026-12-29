@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PathPilot · AI Career Recommender</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="../static/css/style.css" rel="stylesheet">
+</head>
+<body>
+<aside id="side" class="glass">
+  <div class="brand"><i data-lucide="compass"></i> PathPilot</div>
+  <nav>
+    <a href="#home"><i data-lucide="house"></i>Home</a>
+    <a href="#dashboard"><i data-lucide="layout-dashboard"></i>Dashboard</a>
+    <a href="#steps"><i data-lucide="route"></i>Learning path</a>
+    <a href="#profile"><i data-lucide="user"></i>Profile</a>
+    <a href="#notifications"><i data-lucide="bell"></i>Notifications</a>
+    <a href="#settings"><i data-lucide="settings"></i>Settings</a>
+  </nav>
+</aside>
+
+<div class="main">
+  <header class="glass">
+    <button class="icon" id="menu" aria-label="Menu"><i data-lucide="menu"></i></button>
+    <label class="search"><i data-lucide="search"></i><input id="search" placeholder="Search learning steps"></label>
+    <button class="icon" id="theme" aria-label="Toggle theme"><i data-lucide="sun-moon"></i></button>
+    <a class="icon" href="#notifications" aria-label="Notifications"><i data-lucide="bell"></i><b id="badge"></b></a>
+  </header>
+
+  <section id="home">
+    <div class="hero">
+      <h1>Find the tech role that fits you</h1>
+      <p>Add your skills, compare matching roles and follow a clear path to get there.</p>
+      <a class="btn light" href="#profile"><i data-lucide="sparkles"></i>Build my profile</a>
+    </div>
+  </section>
+
+  <section id="dashboard">
+    <h2 id="hello">Dashboard</h2>
+    <div class="grid">
+      <div class="card glass"><i data-lucide="list-checks"></i><strong id="total"></strong><span>Total steps</span></div>
+      <div class="card glass"><i data-lucide="circle-check"></i><strong id="done"></strong><span>Completed</span></div>
+      <div class="card glass"><i data-lucide="trending-up"></i><strong id="pct"></strong><span>Progress</span></div>
+    </div>
+    <div class="bar"><div id="fill"></div></div>
+    <h3>Your role matches</h3>
+    <div class="grid" id="matches"></div>
+    <h3>Progress history</h3>
+    <ul id="history"></ul>
+  </section>
+
+  <section id="steps">
+    <div class="row"><h2>Learning path</h2><button class="btn" id="add"><i data-lucide="plus"></i>Add step</button></div>
+    <ul id="list"></ul>
+  </section>
+
+  <section id="profile">
+    <h2>Profile</h2>
+    <form id="profileForm" class="card glass">
+      <label>Name<input name="name" required maxlength="60"></label>
+      <label>Education<input name="education" required maxlength="100"></label>
+      <label>Skills<input name="skills" required maxlength="200" placeholder="python, sql, html"></label>
+      <label>Interests<input name="interests" required maxlength="200" placeholder="web, data, cloud, design"></label>
+      <label>Experience level<select name="level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
+      <button class="btn"><i data-lucide="save"></i>Save profile</button>
+    </form>
+  </section>
+
+  <section id="notifications">
+    <div class="row"><h2>Notifications</h2><button class="btn ghost" id="clear"><i data-lucide="check-check"></i>Clear all</button></div>
+    <ul id="notes"></ul>
+  </section>
+
+  <section id="settings">
+    <h2>Settings</h2>
+    <div class="card glass">
+      <label class="row">Dark mode<input type="checkbox" id="darkBox"></label>
+      <label class="row">Show notifications<input type="checkbox" id="notifyBox"></label>
+      <button class="btn danger" id="reset"><i data-lucide="rotate-ccw"></i>Reset demo data</button>
+    </div>
+  </section>
+</div>
+
+<dialog id="modal" class="glass">
+  <form method="dialog" id="stepForm">
+    <h3 id="modalTitle"></h3>
+    <label>Title<input id="title" required maxlength="80"></label>
+    <label>Details<textarea id="details" rows="10" maxlength="3000"></textarea></label>
+    <div class="row">
+      <button type="button" class="btn ghost" id="cancel">Close</button>
+      <button class="btn" id="saveStep">Save</button>
+    </div>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="../static/js/app.js"></script>
+</body>
+</html>
